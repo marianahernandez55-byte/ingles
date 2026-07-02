@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichero de Inglés — De A2 a B2</title>
+<style>
+  :root{
+    --wood-dark:#4a3222;
+    --wood:#6b4a30;
+    --wood-light:#8a6440;
+    --brass:#b9955a;
+    --brass-light:#d9bb84;
+    --card:#f6efdc;
+    --card-back:#efe4c8;
+    --ink:#26221b;
+    --ink-soft:#5a5142;
+    --stamp-red:#a6352a;
+    --stamp-green:#4f6b4a;
+    --line:#d8c79d;
+    --paper-shadow: rgba(38,34,27,.28);
+    --display: Georgia, 'Times New Roman', serif;
+    --mono: 'Courier New', Courier, monospace;
+    --body: 'Segoe UI', Verdana, Tahoma, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--body);
+    background:
+      radial-gradient(ellipse at top, #7a5636 0%, #4a3222 60%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 40px);
+    background-blend-mode:multiply;
+    background-color:#4a3222;
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 14px 60px;
+  }
+
+  .cabinet{ max-width:960px; margin:0 auto; }
+
+  /* ---------- Header ---------- */
+  .cabinet-header{ text-align:center; color:var(--card); margin-bottom:22px; }
+  .cabinet-header .eyebrow{
+    font-family:var(--mono); letter-spacing:.35em; font-size:11px;
+    text-transform:uppercase; color:var(--brass-light); margin-bottom:6px;
+  }
+  .cabinet-header h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,44px);
+    margin:0 0 6px; letter-spacing:.01em;
+  }
+  .cabinet-header p{ font-family:var(--body); font-size:14px; color:#e7d9bd; margin:0; }
+
+  /* ---------- Drawer tabs ---------- */
+  .drawer-rail{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    margin-bottom:0; position:relative; z-index:2;
+  }
+  .tab{
+    font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--wood-dark); border:1px solid #8a6a3a; border-bottom:none;
+    padding:9px 12px 12px; border-radius:6px 6px 0 0; cursor:pointer;
+    box-shadow:0 -2px 0 rgba(255,255,255,.25) inset; transform:translateY(6px);
+    transition:transform .15s ease, background .15s ease; white-space:nowrap;
+  }
+  .tab:hover{ transform:translateY(2px); }
+  .tab.active{
+    background:linear-gradient(180deg, var(--card), var(--card-back));
+    transform:translateY(0); font-weight:700; color:var(--ink);
+  }
+
+  /* ---------- Drawer body ---------- */
+  .drawer{
+    background:var(--card-back); border:1px solid #c8b483; border-radius:2px 10px 10px 10px;
+    box-shadow:0 18px 40px var(--paper-shadow), 0 2px 0 rgba(255,255,255,.4) inset;
+    padding:26px 22px 22px; position:relative;
+  }
+
+  .section-intro{
+    font-family:var(--body); font-size:13.5px; color:var(--ink-soft); text-align:center;
+    max-width:600px; margin:0 auto 18px; line-height:1.5;
+  }
+
+  /* ---------- Deck / progress ---------- */
+  .deck-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+    margin-bottom:10px; padding:0 4px;
+  }
+  .deck-meta .count{ background:var(--wood-dark); color:var(--brass-light); padding:3px 9px; border-radius:3px; letter-spacing:.05em; }
+  .deck-meta .known-count{ color:var(--stamp-green); font-weight:700; }
+
+  /* ---------- Flashcard ---------- */
+  .stage{ display:flex; justify-content:center; padding:6px 0 20px; perspective:1400px; }
+  .card{
+    width:100%; max-width:460px; height:300px; position:relative; cursor:pointer;
+    transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.8,.3,1);
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .card-face{
+    position:absolute; inset:0; backface-visibility:hidden; background:var(--card);
+    border-radius:6px; border:1px solid var(--line); box-shadow:0 10px 22px var(--paper-shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:26px 22px; text-align:center; overflow:auto;
+  }
+  .card-face::before, .card-face::after{
+    content:""; position:absolute; top:14px; width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff, var(--wood-light) 70%, var(--wood-dark));
+    box-shadow:0 1px 2px rgba(0,0,0,.3) inset, 0 1px 1px rgba(0,0,0,.4);
+  }
+  .card-face::before{ left:16px; } .card-face::after{ right:16px; }
+  .card-face .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; }
+  .card-face .headword{ font-family:var(--display); font-size:clamp(24px,4.4vw,34px); font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .card-face .sub{ font-family:var(--body); font-size:13.5px; color:var(--ink-soft); }
+  .card-back{ transform:rotateY(180deg); background:var(--card-back); }
+  .card-back .translation{ font-family:var(--display); font-size:20px; font-style:italic; color:var(--stamp-green); margin-bottom:12px; }
+  .card-back .example{ font-family:var(--body); font-size:14.5px; line-height:1.5; color:var(--ink); max-width:380px; }
+  .card-back .example em{ color:var(--stamp-red); font-style:normal; font-weight:700; }
+  .hint{ text-align:center; font-family:var(--mono); font-size:11px; color:var(--ink-soft); letter-spacing:.06em; margin-top:-10px; margin-bottom:14px; }
+
+  .verb-table{ width:100%; max-width:400px; border-collapse:collapse; font-family:var(--body); font-size:11.5px; }
+  .verb-table th, .verb-table td{ border:1px solid var(--line); padding:4px 6px; text-align:left; }
+  .verb-table th{ background:var(--wood-dark); color:var(--brass-light); font-family:var(--mono); font-weight:normal; font-size:10.5px; text-transform:uppercase; }
+  .verb-forms{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-bottom:8px; }
+
+  /* ---------- Controls ---------- */
+  .controls{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  button{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;
+    cursor:pointer; border-radius:4px; padding:9px 14px; border:1px solid var(--wood-dark);
+    background:var(--brass-light); color:var(--wood-dark); transition:transform .12s ease, background .12s ease;
+  }
+  button:hover{ transform:translateY(-1px); background:var(--brass); }
+  button:active{ transform:translateY(0); }
+  button.know{ background:var(--stamp-green); color:#fff; border-color:var(--stamp-green); }
+  button.know:hover{ background:#3d5539; }
+  button.review{ background:var(--stamp-red); color:#fff; border-color:var(--stamp-red); }
+  button.review:hover{ background:#832920; }
+  button:disabled{ opacity:.4; cursor:not-allowed; transform:none; }
+  .flag-row{ display:flex; justify-content:center; gap:10px; margin-top:14px; }
+
+  /* ---------- Rule box ---------- */
+  .rule-box{
+    background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brass);
+    border-radius:4px; padding:16px 18px; margin:0 auto 20px; max-width:660px;
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+  .rule-box h3{ margin:0 0 8px; font-family:var(--display); font-size:16.5px; }
+  .rule-box ul{ margin:0; padding-left:18px; }
+  .rule-box li{ margin-bottom:5px; }
+  .rule-box i{ color:var(--stamp-green); font-style:normal; font-weight:600; }
+  .rule-box b{ color:var(--stamp-red); }
+
+  /* ---------- Conjugation lab ---------- */
+  .verb-select-row{ display:flex; justify-content:center; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+  select{
+    font-family:var(--mono); font-size:13px; padding:8px 10px; border-radius:4px;
+    border:1px solid var(--wood-dark); background:var(--card); color:var(--ink); max-width:90vw;
+  }
+  .pronoun-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:560px; margin:0 auto 22px; }
+  @media (max-width:480px){ .pronoun-grid{ grid-template-columns:repeat(3,1fr); } }
+  .pronoun-chip{
+    background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px 6px;
+    text-align:center; cursor:pointer; transition:background .15s, transform .1s;
+  }
+  .pronoun-chip:hover{ background:var(--brass-light); transform:translateY(-1px); }
+  .pronoun-chip .pron{ font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--ink-soft); }
+  .pronoun-chip .form{ font-family:var(--display); font-size:16px; font-weight:700; margin-top:4px; min-height:20px; }
+  .pronoun-chip .form .suffix{ color:var(--stamp-red); }
+  .pronoun-chip .form .hidden-mark{ color:var(--ink-soft); font-weight:400; font-size:14px; }
+
+  .practice-box{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:22px 20px; max-width:480px; margin:0 auto; text-align:center; }
+  .practice-box h3{ font-family:var(--display); margin:0 0 14px; font-size:16px; }
+  .practice-prompt{ font-family:var(--display); font-size:21px; margin-bottom:16px; }
+  .practice-prompt b{ color:var(--stamp-red); }
+  .input-row{ display:flex; gap:8px; justify-content:center; margin-bottom:10px; flex-wrap:wrap; }
+  .input-row input{ font-family:var(--body); font-size:15px; padding:10px 12px; border-radius:4px; border:1px solid var(--wood-dark); width:170px; }
+  .feedback{ font-family:var(--mono); font-size:13px; margin-top:8px; min-height:20px; }
+  .feedback.ok{ color:var(--stamp-green); font-weight:700; }
+  .feedback.bad{ color:var(--stamp-red); font-weight:700; }
+  .streak{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:12px; }
+
+  /* ---------- Matching game ---------- */
+  .match-progress{ text-align:center; font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-bottom:14px; }
+  .match-wrap{ display:flex; gap:14px; justify-content:center; max-width:620px; margin:0 auto; }
+  .match-col{ flex:1; display:flex; flex-direction:column; gap:8px; }
+  .match-btn{
+    font-family:var(--body); font-size:13.5px; background:var(--card); border:1px solid var(--line);
+    border-radius:4px; padding:11px 10px; cursor:pointer; text-align:left;
+    text-transform:none; letter-spacing:normal; width:100%;
+  }
+  .match-btn:hover{ background:var(--brass-light); }
+  .match-btn.selected{ background:var(--brass-light); border-color:var(--wood-dark); }
+  .match-btn.matched{ background:#dcead9; border-color:var(--stamp-green); color:#2c3e28; cursor:default; opacity:.8; }
+  .match-btn.wrong{ background:#f3d9d5; border-color:var(--stamp-red); }
+  .match-done{ text-align:center; margin-top:18px; }
+
+  /* ---------- Sentence builder ---------- */
+  .build-target{
+    min-height:60px; border:2px dashed var(--line); border-radius:6px; padding:12px;
+    display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; max-width:620px; margin:0 auto 16px; background:var(--card);
+  }
+  .build-bank{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:620px; margin:0 auto 18px; min-height:44px; }
+  .build-word{
+    font-family:var(--body); font-size:14px; background:var(--brass-light); border:1px solid var(--wood-dark);
+    border-radius:4px; padding:8px 11px; cursor:pointer; text-transform:none; letter-spacing:normal;
+  }
+  .build-word:hover{ background:var(--brass); }
+  .build-target .build-word{ background:var(--card-back); }
+  .banner{ text-align:center; font-family:var(--mono); font-size:13px; margin-bottom:12px; min-height:18px; }
+  .banner.ok{ color:var(--stamp-green); font-weight:700; }
+  .banner.bad{ color:var(--stamp-red); font-weight:700; }
+  .build-es{ text-align:center; font-family:var(--body); font-style:italic; color:var(--ink-soft); font-size:13px; margin-bottom:10px; }
+
+  /* ---------- Exam ---------- */
+  .exam-start{ text-align:center; padding:20px 10px 6px; }
+  .exam-start p{ color:var(--ink-soft); font-size:14px; max-width:480px; margin:0 auto 18px; }
+  .exam-card{
+    background:var(--card); border:1px solid var(--line); border-radius:6px; padding:22px 20px;
+    max-width:560px; margin:0 auto 16px; box-shadow:0 8px 18px var(--paper-shadow); position:relative;
+  }
+  .exam-progress{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); text-align:center; margin-bottom:10px; letter-spacing:.05em; }
+  .exam-q{ font-family:var(--display); font-size:19px; color:var(--ink); text-align:center; margin-bottom:18px; line-height:1.4; }
+  .options{ display:grid; gap:10px; }
+  .opt{
+    text-align:left; background:var(--card-back); border:1px solid var(--line); border-radius:4px;
+    padding:11px 14px; font-family:var(--body); font-size:14px; color:var(--ink); text-transform:none; letter-spacing:normal;
+  }
+  .opt:hover{ background:#e6d9b0; }
+  .opt.correct{ background:#dcead9; border-color:var(--stamp-green); color:#2c3e28; font-weight:700; }
+  .opt.wrong{ background:#f3d9d5; border-color:var(--stamp-red); color:#5c221b; font-weight:700; }
+  .opt:disabled{ cursor:default; transform:none; }
+  .stamp{
+    position:absolute; top:14px; right:16px; font-family:var(--mono); font-weight:700; font-size:12px;
+    letter-spacing:.08em; padding:5px 10px; border:2.5px solid; border-radius:4px; transform:rotate(8deg);
+    opacity:0; transition:opacity .15s ease;
+  }
+  .stamp.show{ opacity:.9; }
+  .stamp.ok{ color:var(--stamp-green); border-color:var(--stamp-green); }
+  .stamp.bad{ color:var(--stamp-red); border-color:var(--stamp-red); }
+  .exam-next{ text-align:center; margin-top:6px; }
+  .results{ text-align:center; padding:10px 10px 4px; }
+  .results .score{ font-family:var(--display); font-size:46px; font-weight:700; color:var(--ink); margin:4px 0; }
+  .results .score span{ color:var(--stamp-green); }
+  .results .level{ font-family:var(--mono); font-size:13px; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:18px; }
+  .review-list{ text-align:left; max-width:560px; margin:0 auto 20px; display:grid; gap:8px; }
+  .review-item{ background:var(--card); border:1px solid var(--line); border-left:4px solid var(--stamp-red); border-radius:4px; padding:10px 14px; font-size:13.5px; }
+  .review-item.ok{ border-left-color:var(--stamp-green); }
+  .review-item b{ font-family:var(--display); }
+  .review-item .correct-ans{ color:var(--stamp-green); font-weight:700; }
+
+  footer{ text-align:center; color:#cbb98c; font-family:var(--mono); font-size:11px; margin-top:26px; letter-spacing:.05em; }
+
+  @media (max-width:520px){
+    .drawer{ padding:20px 14px 16px; }
+    .card{ height:320px; }
+    .match-wrap{ gap:8px; }
+  }
+  @media (prefers-reduced-motion: reduce){ .card, button, .tab{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="cabinet">
+  <div class="cabinet-header">
+    <div class="eyebrow">Fichero personal · A2 → B2</div>
+    <h1>Catálogo de Inglés</h1>
+    <p>Fichas, conjugación por pronombre, juegos de emparejar, construcción de frases y examen final.</p>
+  </div>
+
+  <div class="drawer-rail" id="tabs"></div>
+  <div class="drawer" id="drawer"></div>
+
+  <footer>ABRE UN CAJÓN · TOCA, ARRASTRA Y ESCRIBE PARA APRENDER · REPASA LO QUE TE CUESTE</footer>
+</div>
+
+<script>
+/* ============================= DATA ============================= */
+
+const NOUNS = [
+  {en:"achievement", es:"logro", ex:"Winning the scholarship was a great {b}achievement{/b} for her."},
+  {en:"awareness", es:"conciencia", ex:"There is growing {b}awareness{/b} about climate change."},
+  {en:"behavior", es:"comportamiento", ex:"His {b}behavior{/b} changed after the accident."},
+  {en:"challenge", es:"desafío", ex:"Learning a new language is a real {b}challenge{/b}."},
+  {en:"commitment", es:"compromiso", ex:"She made a {b}commitment{/b} to finish the project on time."},
+  {en:"environment", es:"entorno / medio ambiente", ex:"We must protect the {b}environment{/b} for future generations."},
+  {en:"evidence", es:"evidencia / prueba", ex:"There is no {b}evidence{/b} to support that theory."},
+  {en:"feedback", es:"retroalimentación", ex:"The teacher gave us useful {b}feedback{/b} on our essays."},
+  {en:"growth", es:"crecimiento", ex:"The company has seen rapid {b}growth{/b} this year."},
+  {en:"habit", es:"hábito / costumbre", ex:"Reading before bed is a good {b}habit{/b}."},
+  {en:"impact", es:"impacto", ex:"The new policy had a huge {b}impact{/b} on prices."},
+  {en:"insight", es:"perspectiva", ex:"The book gave me {b}insight{/b} into her personality."},
+  {en:"journey", es:"viaje / trayecto", ex:"Learning English is a long {b}journey{/b}."},
+  {en:"opportunity", es:"oportunidad", ex:"This job is a great {b}opportunity{/b} for you."},
+  {en:"outcome", es:"resultado", ex:"We are waiting for the {b}outcome{/b} of the negotiations."},
+  {en:"relationship", es:"relación", ex:"They have a strong {b}relationship{/b} built on trust."},
+  {en:"responsibility", es:"responsabilidad", ex:"Taking care of the dog is your {b}responsibility{/b}."},
+  {en:"strategy", es:"estrategia", ex:"We need a new {b}strategy{/b} to increase sales."},
+  {en:"wellbeing", es:"bienestar", ex:"Exercise is important for mental {b}wellbeing{/b}."},
+  {en:"issue", es:"problema / asunto", ex:"We need to talk about this {b}issue{/b}."},
+  {en:"purpose", es:"propósito", ex:"What is the {b}purpose{/b} of this meeting?"},
+  {en:"effort", es:"esfuerzo", ex:"She put a lot of {b}effort{/b} into the project."},
+  {en:"benefit", es:"beneficio", ex:"Exercising has many {b}benefits{/b} for your health."},
+  {en:"decision", es:"decisión", ex:"It was a difficult {b}decision{/b} to make."},
+  {en:"experience", es:"experiencia", ex:"She has years of {b}experience{/b} in marketing."},
+  {en:"knowledge", es:"conocimiento", ex:"He has a deep {b}knowledge{/b} of history."},
+  {en:"situation", es:"situación", ex:"The {b}situation{/b} is getting better."},
+  {en:"solution", es:"solución", ex:"We found a simple {b}solution{/b} to the problem."},
+  {en:"success", es:"éxito", ex:"Hard work is the key to {b}success{/b}."},
+  {en:"failure", es:"fracaso", ex:"He learned a lot from that {b}failure{/b}."},
+  {en:"advantage", es:"ventaja", ex:"Speaking English gives you an {b}advantage{/b}."},
+  {en:"improvement", es:"mejora", ex:"There has been a big {b}improvement{/b} in your grammar."},
+  {en:"skill", es:"habilidad", ex:"Communication is an important {b}skill{/b}."},
+  {en:"goal", es:"meta / objetivo", ex:"Her {b}goal{/b} is to speak fluent English."},
+  {en:"mistake", es:"error", ex:"Everyone makes {b}mistakes{/b} sometimes."},
+  {en:"advice", es:"consejo", ex:"Can you give me some {b}advice{/b}?"},
+  {en:"information", es:"información", ex:"I need more {b}information{/b} about the course."},
+];
+
+/* Each verb includes: base/past/participle/gerund, meaning, present-tense forms
+   for every pronoun, the spelling rule that applies, and example sentences
+   across five tenses. */
+const VERBS = [
+  {base:"be", past:"was / were", part:"been", ger:"being", es:"ser / estar", rule:"irregular",
+    forms:{I:"am", You:"are", He:"is", She:"is", It:"is", We:"are", They:"are"},
+    t:{present:"She is a doctor.", past:"She was tired yesterday.", perfect:"She has been to Peru twice.", future:"She will be here soon.", cond:"She would be happy if you came."}},
+  {base:"have", past:"had", part:"had", ger:"having", es:"tener / haber", rule:"irregular",
+    forms:{I:"have", You:"have", He:"has", She:"has", It:"has", We:"have", They:"have"},
+    t:{present:"They have two children.", past:"They had a meeting last week.", perfect:"They have had this car for five years.", future:"They will have a new house soon.", cond:"They would have dinner with us if they were free."}},
+  {base:"go", past:"went", part:"gone", ger:"going", es:"ir", rule:"-o/-es",
+    forms:{I:"go", You:"go", He:"goes", She:"goes", It:"goes", We:"go", They:"go"},
+    t:{present:"He goes to the gym every morning.", past:"He went to Spain last summer.", perfect:"He has gone to the store.", future:"He will go to the concert tonight.", cond:"He would go with you if he had time."}},
+  {base:"do", past:"did", part:"done", ger:"doing", es:"hacer", rule:"-o/-es",
+    forms:{I:"do", You:"do", He:"does", She:"does", It:"does", We:"do", They:"do"},
+    t:{present:"She does her homework after school.", past:"She did the dishes last night.", perfect:"She has done all her chores.", future:"She will do it tomorrow.", cond:"She would do it differently."}},
+  {base:"make", past:"made", part:"made", ger:"making", es:"hacer / fabricar", rule:"regular",
+    forms:{I:"make", You:"make", He:"makes", She:"makes", It:"makes", We:"make", They:"make"},
+    t:{present:"We make decisions together.", past:"We made a mistake.", perfect:"We have made great progress.", future:"We will make it work.", cond:"We would make more money if we worked harder."}},
+  {base:"take", past:"took", part:"taken", ger:"taking", es:"tomar / llevar", rule:"regular",
+    forms:{I:"take", You:"take", He:"takes", She:"takes", It:"takes", We:"take", They:"take"},
+    t:{present:"I take the bus to work.", past:"I took a photo of the sunset.", perfect:"I have taken this course before.", future:"I will take care of it.", cond:"I would take the job if they offered more money."}},
+  {base:"get", past:"got", part:"gotten / got", ger:"getting", es:"obtener / conseguir", rule:"regular",
+    forms:{I:"get", You:"get", He:"gets", She:"gets", It:"gets", We:"get", They:"get"},
+    t:{present:"You get better every day.", past:"You got a promotion last month.", perfect:"You have gotten much better at English.", future:"You will get used to it.", cond:"You would get a better result if you practiced more."}},
+  {base:"see", past:"saw", part:"seen", ger:"seeing", es:"ver", rule:"regular",
+    forms:{I:"see", You:"see", He:"sees", She:"sees", It:"sees", We:"see", They:"see"},
+    t:{present:"I see what you mean.", past:"I saw her at the party.", perfect:"I have seen that movie twice.", future:"I will see you tomorrow.", cond:"I would see it differently."}},
+  {base:"come", past:"came", part:"come", ger:"coming", es:"venir", rule:"regular",
+    forms:{I:"come", You:"come", He:"comes", She:"comes", It:"comes", We:"come", They:"come"},
+    t:{present:"They come here every weekend.", past:"They came late.", perfect:"They have come a long way.", future:"They will come to the wedding.", cond:"They would come if you invited them."}},
+  {base:"know", past:"knew", part:"known", ger:"knowing", es:"saber / conocer", rule:"regular",
+    forms:{I:"know", You:"know", He:"knows", She:"knows", It:"knows", We:"know", They:"know"},
+    t:{present:"I know the answer.", past:"I knew him in college.", perfect:"I have known her for ten years.", future:"I will know the results tomorrow.", cond:"I would know what to do."}},
+  {base:"think", past:"thought", part:"thought", ger:"thinking", es:"pensar", rule:"regular",
+    forms:{I:"think", You:"think", He:"thinks", She:"thinks", It:"thinks", We:"think", They:"think"},
+    t:{present:"I think it's a good idea.", past:"I thought about it all night.", perfect:"I have thought about this a lot.", future:"I will think it over.", cond:"I would think twice before deciding."}},
+  {base:"feel", past:"felt", part:"felt", ger:"feeling", es:"sentir", rule:"regular",
+    forms:{I:"feel", You:"feel", He:"feels", She:"feels", It:"feels", We:"feel", They:"feel"},
+    t:{present:"She feels nervous before exams.", past:"She felt sick yesterday.", perfect:"She has felt this way before.", future:"She will feel better soon.", cond:"She would feel more confident with practice."}},
+  {base:"want", past:"wanted", part:"wanted", ger:"wanting", es:"querer", rule:"regular",
+    forms:{I:"want", You:"want", He:"wants", She:"wants", It:"wants", We:"want", They:"want"},
+    t:{present:"I want a coffee.", past:"I wanted to travel last year.", perfect:"I have wanted this for a long time.", future:"I will want your help tomorrow.", cond:"I would want to know more."}},
+  {base:"like", past:"liked", part:"liked", ger:"liking", es:"gustar / que le guste algo", rule:"regular",
+    forms:{I:"like", You:"like", He:"likes", She:"likes", It:"likes", We:"like", They:"like"},
+    t:{present:"She likes chocolate.", past:"She liked the movie.", perfect:"She has liked this band for years.", future:"She will like the surprise.", cond:"She would like a cup of tea."}},
+  {base:"need", past:"needed", part:"needed", ger:"needing", es:"necesitar", rule:"regular",
+    forms:{I:"need", You:"need", He:"needs", She:"needs", It:"needs", We:"need", They:"need"},
+    t:{present:"We need more time.", past:"We needed help yesterday.", perfect:"We have needed this for weeks.", future:"We will need your signature.", cond:"We would need more information."}},
+  {base:"work", past:"worked", part:"worked", ger:"working", es:"trabajar / funcionar", rule:"regular",
+    forms:{I:"work", You:"work", He:"works", She:"works", It:"works", We:"work", They:"work"},
+    t:{present:"He works from home.", past:"He worked late last night.", perfect:"He has worked here for two years.", future:"He will work on the weekend.", cond:"He would work harder if he were paid more."}},
+  {base:"play", past:"played", part:"played", ger:"playing", es:"jugar / tocar (un instrumento)", rule:"regular",
+    forms:{I:"play", You:"play", He:"plays", She:"plays", It:"plays", We:"play", They:"play"},
+    t:{present:"They play football every Sunday.", past:"They played tennis yesterday.", perfect:"They have played together for years.", future:"They will play in the final.", cond:"They would play outside if it stopped raining."}},
+  {base:"look", past:"looked", part:"looked", ger:"looking", es:"mirar / parecer", rule:"regular",
+    forms:{I:"look", You:"look", He:"looks", She:"looks", It:"looks", We:"look", They:"look"},
+    t:{present:"You look happy today.", past:"You looked tired this morning.", perfect:"You have looked at this before.", future:"You will look great in that dress.", cond:"You would look better with a haircut."}},
+  {base:"use", past:"used", part:"used", ger:"using", es:"usar", rule:"regular",
+    forms:{I:"use", You:"use", He:"uses", She:"uses", It:"uses", We:"use", They:"use"},
+    t:{present:"I use my phone for everything.", past:"I used a map instead of GPS.", perfect:"I have used this app before.", future:"I will use your advice.", cond:"I would use a different method."}},
+  {base:"find", past:"found", part:"found", ger:"finding", es:"encontrar", rule:"regular",
+    forms:{I:"find", You:"find", He:"finds", She:"finds", It:"finds", We:"find", They:"find"},
+    t:{present:"She finds it easy to learn languages.", past:"She found her keys.", perfect:"She has found a new job.", future:"She will find a solution.", cond:"She would find it hard to say no."}},
+  {base:"give", past:"gave", part:"given", ger:"giving", es:"dar", rule:"regular",
+    forms:{I:"give", You:"give", He:"gives", She:"gives", It:"gives", We:"give", They:"give"},
+    t:{present:"He gives good advice.", past:"He gave me a book.", perfect:"He has given his best.", future:"He will give a speech.", cond:"He would give anything to be there."}},
+  {base:"tell", past:"told", part:"told", ger:"telling", es:"decir / contar", rule:"regular",
+    forms:{I:"tell", You:"tell", He:"tells", She:"tells", It:"tells", We:"tell", They:"tell"},
+    t:{present:"They tell the truth.", past:"They told us a story.", perfect:"They have told everyone the news.", future:"They will tell you tomorrow.", cond:"They would tell you if they knew."}},
+  {base:"ask", past:"asked", part:"asked", ger:"asking", es:"preguntar / pedir", rule:"regular",
+    forms:{I:"ask", You:"ask", He:"asks", She:"asks", It:"asks", We:"ask", They:"ask"},
+    t:{present:"I ask a lot of questions.", past:"I asked for help.", perfect:"I have asked him twice.", future:"I will ask her later.", cond:"I would ask for a refund."}},
+  {base:"try", past:"tried", part:"tried", ger:"trying", es:"intentar", rule:"-y/-ies",
+    forms:{I:"try", You:"try", He:"tries", She:"tries", It:"tries", We:"try", They:"try"},
+    t:{present:"She tries her best.", past:"She tried the new restaurant.", perfect:"She has tried everything.", future:"She will try again.", cond:"She would try if she had time."}},
+  {base:"leave", past:"left", part:"left", ger:"leaving", es:"salir / dejar", rule:"regular",
+    forms:{I:"leave", You:"leave", He:"leaves", She:"leaves", It:"leaves", We:"leave", They:"leave"},
+    t:{present:"We leave at 8 am.", past:"We left early.", perfect:"We have left the office.", future:"We will leave tomorrow.", cond:"We would leave if it got worse."}},
+  {base:"put", past:"put", part:"put", ger:"putting", es:"poner", rule:"regular",
+    forms:{I:"put", You:"put", He:"puts", She:"puts", It:"puts", We:"put", They:"put"},
+    t:{present:"He puts sugar in his coffee.", past:"He put the keys on the table.", perfect:"He has put a lot of effort into this.", future:"He will put it away.", cond:"He would put it differently."}},
+  {base:"start", past:"started", part:"started", ger:"starting", es:"empezar", rule:"regular",
+    forms:{I:"start", You:"start", He:"starts", She:"starts", It:"starts", We:"start", They:"start"},
+    t:{present:"The movie starts at nine.", past:"The movie started late.", perfect:"The movie has started already.", future:"The movie will start soon.", cond:"The movie would start on time if they hurried."}},
+];
+
+const MODALS = [
+  {en:"have / has", es:"presente perfecto y posesión", use:"'Have' con I / you / we / they. 'Has' con he / she / it.", ex:"I {b}have{/b} finished my homework.  ·  She {b}has{/b} a new car."},
+  {en:"had", es:"pasado de 'have' y pasado perfecto", use:"Se usa para el pasado simple de 'have' y como auxiliar del past perfect (had + participio).", ex:"I {b}had{/b} breakfast at 7 am.  ·  By the time she arrived, we {b}had{/b} already left."},
+  {en:"would", es:"condicional / cortesía / hábito pasado", use:"Forma el condicional (would + verbo base) y también pide algo con cortesía.", ex:"If I had more time, I {b}would{/b} travel more.  ·  {b}Would{/b} you close the door, please?"},
+  {en:"could", es:"habilidad pasada / posibilidad / petición cortés", use:"Expresa lo que alguien era capaz de hacer en el pasado o pide algo educadamente.", ex:"When I was young, I {b}could{/b} run very fast.  ·  {b}Could{/b} you help me with this?"},
+  {en:"should", es:"consejo / recomendación", use:"Se usa para dar consejos o decir lo que es correcto hacer (equivale a 'debería').", ex:"You {b}should{/b} see a doctor.  ·  We {b}should{/b} leave now."},
+];
+
+const CONNECTORS = [
+  {en:"and", es:"y", ex:"I like tea {b}and{/b} coffee."},
+  {en:"but", es:"pero", ex:"It's expensive, {b}but{/b} it's worth it."},
+  {en:"because", es:"porque", ex:"I stayed home {b}because{/b} I was sick."},
+  {en:"so", es:"así que", ex:"I was tired, {b}so{/b} I went to bed early."},
+  {en:"or", es:"o", ex:"Do you want tea {b}or{/b} coffee?"},
+  {en:"however", es:"sin embargo", ex:"The plan was risky; {b}however{/b}, it worked."},
+  {en:"therefore", es:"por lo tanto", ex:"It was raining; {b}therefore{/b}, we stayed home."},
+  {en:"although / though", es:"aunque", ex:"{b}Although{/b} it was late, they kept working."},
+  {en:"since", es:"ya que / desde que", ex:"{b}Since{/b} you're here, let's start the meeting."},
+  {en:"in addition / moreover", es:"además", ex:"The hotel is cheap; {b}in addition{/b}, it's close to the beach."},
+  {en:"on the other hand", es:"por otro lado", ex:"I like the city; {b}on the other hand{/b}, I miss the countryside."},
+  {en:"as a result", es:"como resultado", ex:"He didn't study; {b}as a result{/b}, he failed the exam."},
+  {en:"despite / in spite of", es:"a pesar de", ex:"{b}Despite{/b} the rain, we went for a walk."},
+  {en:"nevertheless", es:"no obstante", ex:"It was expensive; {b}nevertheless{/b}, we bought it."},
+  {en:"whereas", es:"mientras que", ex:"She loves coffee, {b}whereas{/b} he prefers tea."},
+  {en:"so that", es:"para que", ex:"She saved money {b}so that{/b} she could travel."},
+  {en:"even though", es:"aunque / a pesar de que", ex:"{b}Even though{/b} he was tired, he finished the race."},
+  {en:"consequently", es:"en consecuencia", ex:"They ignored the warning; {b}consequently{/b}, they got lost."},
+  {en:"furthermore", es:"además / asimismo", ex:"The house is beautiful; {b}furthermore{/b}, it's affordable."},
+  {en:"for example / for instance", es:"por ejemplo", ex:"Some fruits, {b}for example{/b} apples, are cheap this season."},
+  {en:"such as", es:"tales como", ex:"Countries {b}such as{/b} Canada have cold winters."},
+  {en:"in fact", es:"de hecho", ex:"{b}In fact{/b}, the test was easier than expected."},
+  {en:"instead", es:"en cambio / en vez de eso", ex:"He didn't call; {b}instead{/b}, he sent a message."},
+  {en:"otherwise", es:"de lo contrario", ex:"Hurry up, {b}otherwise{/b} we'll miss the bus."},
+  {en:"in order to", es:"con el fin de", ex:"She studies hard {b}in order to{/b} pass the exam."},
+  {en:"unless", es:"a menos que", ex:"We won't go {b}unless{/b} it stops raining."},
+  {en:"while", es:"mientras", ex:"She read a book {b}while{/b} he cooked dinner."},
+  {en:"because of", es:"debido a / a causa de", ex:"The flight was delayed {b}because of{/b} the storm."},
+];
+
+const PHRASES = [
+  {en:"get used to", es:"acostumbrarse a", ex:"You'll {b}get used to{/b} the new schedule."},
+  {en:"look forward to", es:"esperar con ganas", ex:"I {b}look forward to{/b} seeing you soon."},
+  {en:"make up your mind", es:"decidirse", ex:"You need to {b}make up your mind{/b} quickly."},
+  {en:"take it easy", es:"tomarlo con calma", ex:"{b}Take it easy{/b}, everything will be fine."},
+  {en:"in the long run", es:"a largo plazo", ex:"Saving money now will help {b}in the long run{/b}."},
+  {en:"at first glance", es:"a primera vista", ex:"{b}At first glance{/b}, the plan seemed perfect."},
+  {en:"as far as I know", es:"que yo sepa", ex:"{b}As far as I know{/b}, the store is still open."},
+  {en:"by the way", es:"por cierto", ex:"{b}By the way{/b}, did you call her?"},
+  {en:"keep in mind", es:"tener en cuenta", ex:"{b}Keep in mind{/b} that the shop closes early."},
+  {en:"sooner or later", es:"tarde o temprano", ex:"{b}Sooner or later{/b}, you'll have to decide."},
+  {en:"once in a while", es:"de vez en cuando", ex:"We go to the cinema {b}once in a while{/b}."},
+  {en:"give it a try", es:"intentarlo", ex:"You should {b}give it a try{/b}, you might like it."},
+  {en:"run out of", es:"quedarse sin", ex:"We {b}ran out of{/b} milk this morning."},
+  {en:"come up with", es:"idear / proponer", ex:"She {b}came up with{/b} a great idea."},
+  {en:"of course", es:"por supuesto", ex:"{b}Of course{/b} I'll help you."},
+  {en:"in other words", es:"en otras palabras", ex:"{b}In other words{/b}, we need more time."},
+  {en:"as soon as possible", es:"lo antes posible", ex:"Please send it {b}as soon as possible{/b}."},
+  {en:"no matter what", es:"pase lo que pase", ex:"I'll be there {b}no matter what{/b}."},
+  {en:"get along with", es:"llevarse bien con", ex:"She {b}gets along with{/b} everyone at work."},
+  {en:"figure out", es:"averiguar / entender", ex:"I can't {b}figure out{/b} how this works."},
+  {en:"put off", es:"posponer", ex:"Don't {b}put off{/b} your homework until tomorrow."},
+  {en:"turn out", es:"resultar (ser)", ex:"The trip {b}turned out{/b} to be amazing."},
+  {en:"end up", es:"terminar / acabar", ex:"We {b}ended up{/b} staying home all day."},
+  {en:"deal with", es:"lidiar con", ex:"She knows how to {b}deal with{/b} stress."},
+  {en:"count on", es:"contar con", ex:"You can always {b}count on{/b} me."},
+  {en:"rely on", es:"depender de / confiar en", ex:"We {b}rely on{/b} public transport here."},
+  {en:"used to", es:"solía (hábito pasado)", ex:"I {b}used to{/b} play soccer every weekend."},
+];
+
+const PRONOUNS = ["I","You","He","She","It","We","They"];
+
+/* Sentences for the "Ordena" (sentence builder) drill */
+const BUILD_SENTENCES = [
+  {en:"She has finished her homework already.", es:"Ella ya terminó su tarea."},
+  {en:"Although it was raining, they went for a walk.", es:"Aunque estaba lloviendo, salieron a caminar."},
+  {en:"I would like a cup of coffee, please.", es:"Me gustaría una taza de café, por favor."},
+  {en:"He goes to the gym every morning.", es:"Él va al gimnasio todas las mañanas."},
+  {en:"We should leave now because it's getting late.", es:"Deberíamos irnos ya porque se está haciendo tarde."},
+  {en:"By the way, did you finish the report?", es:"Por cierto, ¿terminaste el informe?"},
+  {en:"You will get used to the new schedule.", es:"Te acostumbrarás al nuevo horario."},
+  {en:"They have lived here for ten years.", es:"Han vivido aquí durante diez años."},
+  {en:"If I had more time, I would travel more.", es:"Si tuviera más tiempo, viajaría más."},
+  {en:"She tries her best in every exam.", es:"Ella se esfuerza al máximo en cada examen."},
+  {en:"Could you help me with this problem?", es:"¿Podrías ayudarme con este problema?"},
+  {en:"We ran out of milk this morning.", es:"Nos quedamos sin leche esta mañana."},
+];
+
+const EXAM_BANK = [
+  {q:"«Achievement» significa…", opts:["logro","desafío","hábito","entorno"], a:0},
+  {q:"«Awareness» significa…", opts:["conciencia","compromiso","crecimiento","resultado"], a:0},
+  {q:"By the time she arrived, we ___ already left.", opts:["have","had","has","would"], a:1},
+  {q:"If I had more time, I ___ travel more.", opts:["would","will","had","has"], a:0},
+  {q:"When I was young, I ___ run very fast.", opts:["should","would","could","have"], a:2},
+  {q:"You ___ see a doctor. (consejo)", opts:["could","should","would","have"], a:1},
+  {q:"El pasado simple de «go» es…", opts:["goed","gone","went","going"], a:2},
+  {q:"El participio pasado de «see» es…", opts:["saw","seen","seeing","sees"], a:1},
+  {q:"She ___ this car for five years. (presente perfecto de have)", opts:["has had","had have","have had","has have"], a:0},
+  {q:"The plan was risky; ___, it worked.", opts:["therefore","however","since","so that"], a:1},
+  {q:"It was raining; ___, we stayed home.", opts:["although","despite","therefore","whereas"], a:2},
+  {q:"___ it was late, they kept working.", opts:["Since","Although","Therefore","As a result"], a:1},
+  {q:"You'll ___ the new schedule. (acostumbrarse)", opts:["get used to","look forward to","keep in mind","run out of"], a:0},
+  {q:"I ___ seeing you soon. (esperar con ganas)", opts:["get used to","look forward to","come up with","give it a try"], a:1},
+  {q:"«By the way» significa…", opts:["por cierto","tarde o temprano","a primera vista","que yo sepa"], a:0},
+  {q:"«Once in a while» significa…", opts:["siempre","nunca","de vez en cuando","a menudo"], a:2},
+  {q:"We ___ out of milk this morning.", opts:["ran","run","had run","running"], a:0},
+  {q:"We ___ it work. (futuro de make)", opts:["made","make","will make","would make"], a:2},
+  {q:"___ you help me with this? (petición cortés)", opts:["Should","Could","Had","Have"], a:1},
+  {q:"Despite the rain, we ___ for a walk.", opts:["go","went","gone","going"], a:1},
+  {q:"She loves coffee, ___ he prefers tea.", opts:["since","whereas","therefore","although"], a:1},
+  {q:"«Environment» significa…", opts:["entorno","evidencia","retroalimentación","bienestar"], a:0},
+  {q:"«Feedback» significa…", opts:["retroalimentación","hábito","impacto","viaje"], a:0},
+  {q:"I have ___ her for ten years. (know)", opts:["know","known","knew","knowing"], a:1},
+  {q:"«Keep in mind» significa…", opts:["idear","tener en cuenta","intentarlo","quedarse sin"], a:1},
+  {q:"«As a result» significa…", opts:["como resultado","sin embargo","a pesar de","además"], a:0},
+  {q:"You need to ___ quickly. (decidirse)", opts:["take it easy","make up your mind","give it a try","come up with"], a:1},
+  {q:"«Whereas» significa…", opts:["mientras que","ya que","por otro lado","en consecuencia"], a:0},
+  {q:"She ___ to school every day. (go)", opts:["go","goes","going","went"], a:1},
+  {q:"He always ___ his best. (try)", opts:["try","tries","tryed","trying"], a:1},
+  {q:"My sister ___ in a bank. (work)", opts:["work","works","working","worked"], a:1},
+  {q:"He ___ his homework every night. (do)", opts:["do","does","doing","did"], a:1},
+  {q:"The train ___ at 9 am. (leave)", opts:["leave","leaves","leaving","left"], a:1},
+  {q:"«Issue» significa…", opts:["problema / asunto","éxito","meta","consejo"], a:0},
+  {q:"«Goal» significa…", opts:["meta / objetivo","error","ventaja","habilidad"], a:0},
+  {q:"«Mistake» significa…", opts:["error","éxito","beneficio","decisión"], a:0},
+  {q:"«Advice» significa…", opts:["consejo","información","experiencia","conocimiento"], a:0},
+  {q:"They didn't call; ___, they sent an email.", opts:["instead","unless","because of","while"], a:0},
+  {q:"Hurry up, ___ we'll miss the bus.", opts:["so that","otherwise","in fact","such as"], a:1},
+  {q:"We won't go ___ it stops raining.", opts:["unless","while","because","or"], a:0},
+  {q:"«Of course» significa…", opts:["por supuesto","en otras palabras","lo antes posible","pase lo que pase"], a:0},
+  {q:"I can't ___ how this works. (averiguar)", opts:["deal with","figure out","put off","count on"], a:1},
+  {q:"Don't ___ your homework until tomorrow. (posponer)", opts:["turn out","end up","put off","rely on"], a:2},
+  {q:"You can always ___ me. (contar con)", opts:["count on","rely on","get along with","deal with"], a:0},
+  {q:"I ___ play soccer every weekend when I was a kid. (used to)", opts:["use to","used to","using to","use"], a:1},
+];
+
+/* ============================= STATE ============================= */
+
+const SECTIONS = [
+  {id:"nouns", label:"Sustantivos", data:NOUNS, kind:"word"},
+  {id:"verbs", label:"Verbos", data:VERBS, kind:"verb"},
+  {id:"conj", label:"Conjugación", data:VERBS, kind:"conj"},
+  {id:"modals", label:"Auxiliares", data:MODALS, kind:"word"},
+  {id:"connectors", label:"Conectores", data:CONNECTORS, kind:"word"},
+  {id:"phrases", label:"Frases", data:PHRASES, kind:"word"},
+  {id:"match", label:"Emparejar", data:null, kind:"match"},
+  {id:"build", label:"Ordena la frase", data:null, kind:"build"},
+  {id:"exam", label:"Examen", data:null, kind:"exam"},
+];
+
+let current = "nouns";
+let deckState = {};
+["nouns","verbs","modals","connectors","phrases"].forEach(id=>{
+  const sec = SECTIONS.find(s=>s.id===id);
+  deckState[id] = { order:[...sec.data.keys()], pos:0, known:new Set(), flipped:false };
+});
+
+let conjState = { verbIdx:0, revealed:new Set() };
+let conjQuiz = { verb:null, pronoun:null, answered:false, correct:0, total:0 };
+
+let matchState = null; // {pairs, leftOrder, rightOrder, selectedLeft, selectedRight, matched:Set}
+let buildState = null; // {sentIdx, bank:[], built:[], checked:null}
+
+let exam = null;
+
+/* ============================= HELPERS ============================= */
+
+function fmt(str){ return str.replaceAll("{b}","<em>").replaceAll("{/b}","</em>"); }
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function randInt(n){ return Math.floor(Math.random()*n); }
+
+/* ============================= TABS ============================= */
+
+function renderTabs(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  SECTIONS.forEach(s=>{
+    const btn = document.createElement("div");
+    btn.className = "tab" + (s.id===current ? " active" : "");
+    btn.textContent = s.label;
+    btn.onclick = ()=>{ current = s.id; render(); };
+    tabs.appendChild(btn);
+  });
+}
+
+/* ============================= FLASHCARD DECKS ============================= */
+
+function renderDeck(section){
+  const st = deckState[section.id];
+  const idx = st.order[st.pos];
+  const item = section.data[idx];
+  const total = section.data.length;
+
+  const wrap = document.createElement("div");
+
+  const intro = document.createElement("div");
+  intro.className = "section-intro";
+  intro.textContent = introText(section.id);
+  wrap.appendChild(intro);
+
+  if(section.id === "verbs"){
+    const tip = document.createElement("div");
+    tip.className = "section-intro";
+    tip.style.marginTop = "-10px";
+    tip.innerHTML = "👉 Para practicar cómo cambia cada verbo con <b>I / you / he / she / it / we / they</b>, visita el cajón <b>Conjugación</b>.";
+    wrap.appendChild(tip);
+  }
+
+  const meta = document.createElement("div");
+  meta.className = "deck-meta";
+  meta.innerHTML = `<span class="count">FICHA ${st.pos+1} / ${total}</span><span class="known-count">✓ ${st.known.size} dominadas</span>`;
+  wrap.appendChild(meta);
+
+  const stage = document.createElement("div");
+  stage.className = "stage";
+  const card = document.createElement("div");
+  card.className = "card" + (st.flipped ? " flipped" : "");
+  card.onclick = ()=>{ st.flipped = !st.flipped; render(); };
+
+  const front = document.createElement("div");
+  front.className = "card-face";
+  const back = document.createElement("div");
+  back.className = "card-face card-back";
+
+  if(section.kind==="verb"){
+    front.innerHTML = `<div class="kicker">verbo</div><div class="headword">${item.base}</div><div class="sub">${item.es}</div>`;
+    back.innerHTML = `
+      <div class="verb-forms">past: <b>${item.past}</b> &nbsp;·&nbsp; participio: <b>${item.part}</b> &nbsp;·&nbsp; gerundio: <b>${item.ger}</b></div>
+      <table class="verb-table">
+        <tr><th>Presente</th><td>${item.t.present}</td></tr>
+        <tr><th>Pasado</th><td>${item.t.past}</td></tr>
+        <tr><th>Pres. perfecto</th><td>${item.t.perfect}</td></tr>
+        <tr><th>Futuro</th><td>${item.t.future}</td></tr>
+        <tr><th>Condicional</th><td>${item.t.cond}</td></tr>
+      </table>`;
+  } else {
+    const kick = section.id==="modals" ? "auxiliar" : section.id==="connectors" ? "conector" : section.id==="phrases" ? "frase" : "sustantivo";
+    front.innerHTML = `<div class="kicker">${kick}</div><div class="headword">${item.en}</div>`;
+    if(section.id==="modals"){
+      back.innerHTML = `<div class="translation">${item.es}</div><div class="example" style="margin-bottom:8px;">${item.use}</div><div class="example">${fmt(item.ex)}</div>`;
+    } else {
+      back.innerHTML = `<div class="translation">${item.es}</div><div class="example">${fmt(item.ex)}</div>`;
+    }
+  }
+
+  card.appendChild(front);
+  card.appendChild(back);
+  stage.appendChild(card);
+  wrap.appendChild(stage);
+
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "toca la ficha para voltearla";
+  wrap.appendChild(hint);
+
+  const controls = document.createElement("div");
+  controls.className = "controls";
+  controls.innerHTML = `
+    <button id="prevBtn">◀ Anterior</button>
+    <button id="shuffleBtn">🔀 Barajar</button>
+    <button id="nextBtn">Siguiente ▶</button>
+  `;
+  wrap.appendChild(controls);
+
+  const flags = document.createElement("div");
+  flags.className = "flag-row";
+  flags.innerHTML = `
+    <button class="review" id="reviewBtn">✕ Repasar de nuevo</button>
+    <button class="know" id="knowBtn">✓ Ya la sé</button>
+  `;
+  wrap.appendChild(flags);
+
+  const drawer = document.getElementById("drawer");
+  drawer.innerHTML = "";
+  drawer.appendChild(wrap);
+
+  document.getElementById("prevBtn").onclick = ()=>{ move(section,-1); };
+  document.getElementById("nextBtn").onclick = ()=>{ move(section,1); };
+  document.getElementById("shuffleBtn").onclick = ()=>{ st.order = shuffle(st.order); st.pos=0; st.flipped=false; render(); };
+  document.getElementById("knowBtn").onclick = ()=>{ st.known.add(idx); move(section,1); };
+  document.getElementById("reviewBtn").onclick = ()=>{ st.known.delete(idx); move(section,1); };
+}
+
+function move(section, delta){
+  const st = deckState[section.id];
+  const total = section.data.length;
+  st.pos = (st.pos + delta + total) % total;
+  st.flipped = false;
+  render();
+}
+
+function introText(id){
+  return {
+    nouns:"Sustantivos útiles de nivel B2. Toca la ficha para ver la traducción y un ejemplo.",
+    verbs:"Verbos clave con su conjugación en presente, pasado, presente perfecto, futuro y condicional.",
+    modals:"Los auxiliares have / has / had y los modales would, could, should — imprescindibles para el nivel B2.",
+    connectors:"Conectores para unir ideas y sonar más natural al hablar y escribir.",
+    phrases:"Frases y expresiones comunes en inglés cotidiano.",
+  }[id] || "";
+}
+
+/* ============================= CONJUGATION LAB ============================= */
+
+function formHTML(base, form){
+  const b = base.toLowerCase();
+  if(form.toLowerCase().startsWith(b)){
+    const suf = form.slice(base.length);
+    return base + (suf ? `<span class="suffix">${suf}</span>` : "");
+  }
+  return `<span class="suffix">${form}</span>`;
+}
+
+function renderConj(){
+  const wrap = document.createElement("div");
+
+  const intro = document.createElement("div");
+  intro.className = "section-intro";
+  intro.textContent = "Descubre cómo cambia cada verbo según el pronombre, y practica escribiendo la forma correcta.";
+  wrap.appendChild(intro);
+
+  const rule = document.createElement("div");
+  rule.className = "rule-box";
+  rule.innerHTML = `
+    <h3>Reglas del presente simple</h3>
+    <ul>
+      <li><i>I / You / We / They</i> usan el verbo en su forma base: <i>I work, they play</i>.</li>
+      <li><i>He / She / It</i> añaden <b>-s</b>: <i>work → works</i>.</li>
+      <li>Si el verbo termina en <b>-o, -ch, -sh, -ss, -x, -z</b>, se añade <b>-es</b>: <i>go → goes, do → does, watch → watches</i>.</li>
+      <li>Si termina en <b>consonante + y</b>, la y cambia a <b>-ies</b>: <i>try → tries</i>. Si es <b>vocal + y</b>, solo se añade -s: <i>play → plays</i>.</li>
+      <li><b>be</b> y <b>have</b> son irregulares: <i>I am / he is</i>, <i>I have / she has</i>.</li>
+      <li>El <b>pasado simple no cambia</b> según el pronombre: <i>I went, she went, they went</i>.</li>
+    </ul>
+  `;
+  wrap.appendChild(rule);
+
+  const verb = VERBS[conjState.verbIdx];
+
+  const selectRow = document.createElement("div");
+  selectRow.className = "verb-select-row";
+  const label = document.createElement("span");
+  label.style.fontFamily = "var(--mono)";
+  label.style.fontSize = "12px";
+  label.style.color = "var(--ink-soft)";
+  label.textContent = "Elige un verbo:";
+  const select = document.createElement("select");
+  select.id = "verbSelect";
+  VERBS.forEach((v,i)=>{
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = `${v.base} — ${v.es}`;
+    if(i===conjState.verbIdx) o.selected = true;
+    select.appendChild(o);
+  });
+  selectRow.appendChild(label);
+  selectRow.appendChild(select);
+  wrap.appendChild(selectRow);
+
+  const ruleTag = document.createElement("div");
+  ruleTag.className = "section-intro";
+  ruleTag.style.marginTop="-8px";
+  const ruleLabel = {"irregular":"irregular","-o/-es":"termina en -o → +es","-y/-ies":"consonante+y → -ies","regular":"regular (+s)"}[verb.rule];
+  ruleTag.innerHTML = `Regla aplicada a <b style="color:var(--stamp-red)">${verb.base}</b>: <i style="color:var(--stamp-green)">${ruleLabel}</i>`;
+  wrap.appendChild(ruleTag);
+
+  const grid = document.createElement("div");
+  grid.className = "pronoun-grid";
+  PRONOUNS.forEach(p=>{
+    const chip = document.createElement("div");
+    chip.className = "pronoun-chip";
+    const revealed = conjState.revealed.has(p);
+    chip.innerHTML = `<div class="pron">${p}</div><div class="form">${revealed ? formHTML(verb.base, verb.forms[p]) : '<span class="hidden-mark">toca para ver</span>'}</div>`;
+    chip.onclick = ()=>{
+      if(conjState.revealed.has(p)) conjState.revealed.delete(p);
+      else conjState.revealed.add(p);
+      render();
+    };
+    grid.appendChild(chip);
+  });
+  wrap.appendChild(grid);
+
+  const revealAllRow = document.createElement("div");
+  revealAllRow.className = "controls";
+  revealAllRow.style.marginBottom = "22px";
+  revealAllRow.innerHTML = `<button id="revealAllBtn">👁 Mostrar todas</button><button id="hideAllBtn">🙈 Ocultar todas</button>`;
+  wrap.appendChild(revealAllRow);
+
+  // practice widget
+  if(!conjQuiz.verb){ newConjQuestion(); }
+  const practice = document.createElement("div");
+  practice.className = "practice-box";
+  practice.innerHTML = `<h3>✍️ Practica rápida</h3>`;
+  const promptDiv = document.createElement("div");
+  promptDiv.className = "practice-prompt";
+  promptDiv.innerHTML = `${conjQuiz.pronoun} + <b>${conjQuiz.verb.base}</b>`;
+  practice.appendChild(promptDiv);
+
+  const inputRow = document.createElement("div");
+  inputRow.className = "input-row";
+  inputRow.innerHTML = `<input type="text" id="conjInput" placeholder="escribe la forma..." autocomplete="off" ${conjQuiz.answered?"disabled":""}>
+    <button id="checkConjBtn" ${conjQuiz.answered?"disabled":""}>Comprobar</button>`;
+  practice.appendChild(inputRow);
+
+  const feedback = document.createElement("div");
+  feedback.className = "feedback" + (conjQuiz.answered ? (conjQuiz.lastOk ? " ok" : " bad") : "");
+  feedback.textContent = conjQuiz.answered ? (conjQuiz.lastOk ? "✓ ¡Correcto!" : `✗ Incorrecto — la forma correcta es: ${conjQuiz.verb.forms[conjQuiz.pronoun]}`) : "";
+  practice.appendChild(feedback);
+
+  if(conjQuiz.answered){
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "Siguiente pregunta ▶";
+    nextBtn.style.marginTop = "10px";
+    nextBtn.onclick = ()=>{ newConjQuestion(); render(); };
+    practice.appendChild(nextBtn);
+  }
+
+  const streak = document.createElement("div");
+  streak.className = "streak";
+  streak.textContent = `Aciertos: ${conjQuiz.correct} / ${conjQuiz.total}`;
+  practice.appendChild(streak);
+
+  wrap.appendChild(practice);
+
+  const drawer = document.getElementById("drawer");
+  drawer.innerHTML = "";
+  drawer.appendChild(wrap);
+
+  document.getElementById("verbSelect").onchange = (e)=>{
+    conjState.verbIdx = parseInt(e.target.value,10);
+    conjState.revealed = new Set();
+    render();
+  };
+  document.getElementById("revealAllBtn").onclick = ()=>{ conjState.revealed = new Set(PRONOUNS); render(); };
+  document.getElementById("hideAllBtn").onclick = ()=>{ conjState.revealed = new Set(); render(); };
+
+  if(!conjQuiz.answered){
+    const input = document.getElementById("conjInput");
+    const checkBtn = document.getElementById("checkConjBtn");
+    const submit = ()=>{
+      const val = input.value.trim().toLowerCase();
+      if(!val) return;
+      const correctAns = conjQuiz.verb.forms[conjQuiz.pronoun].toLowerCase();
+      conjQuiz.answered = true;
+      conjQuiz.lastOk = (val === correctAns);
+      conjQuiz.total++;
+      if(conjQuiz.lastOk) conjQuiz.correct++;
+      render();
+    };
+    checkBtn.onclick = submit;
+    input.onkeydown = (e)=>{ if(e.key==="Enter") submit(); };
+    input.focus();
+  }
+}
+
+function newConjQuestion(){
+  const verb = VERBS[randInt(VERBS.length)];
+  const pronoun = PRONOUNS[randInt(PRONOUNS.length)];
+  conjQuiz.verb = verb;
+  conjQuiz.pronoun = pronoun;
+  conjQuiz.answered = false;
+  conjQuiz.lastOk = false;
+}
+
+/* ============================= MATCHING GAME ============================= */
+
+function newMatchGame(){
+  const pool = [...NOUNS, ...CONNECTORS, ...PHRASES].map(x=>({en:x.en, es:x.es}));
+  const chosen = shuffle(pool).slice(0,8).map((p,i)=>({...p, id:i}));
+  matchState = {
+    pairs: chosen,
+    leftOrder: shuffle(chosen.map(p=>p.id)),
+    rightOrder: shuffle(chosen.map(p=>p.id)),
+    selectedLeft: null,
+    selectedRight: null,
+    matched: new Set(),
+  };
+}
+
+function renderMatch(){
+  if(!matchState) newMatchGame();
+  const wrap = document.createElement("div");
+
+  const intro = document.createElement("div");
+  intro.className = "section-intro";
+  intro.textContent = "Toca una palabra en inglés y después su traducción en español para formar la pareja.";
+  wrap.appendChild(intro);
+
+  const progress = document.createElement("div");
+  progress.className = "match-progress";
+  progress.textContent = `PAREJAS ENCONTRADAS: ${matchState.matched.size} / ${matchState.pairs.length}`;
+  wrap.appendChild(progress);
+
+  if(matchState.matched.size === matchState.pairs.length){
+    const done = document.createElement("div");
+    done.className = "match-done";
+    done.innerHTML = `<div class="translation" style="font-family:var(--display);font-size:22px;color:var(--stamp-green);margin-bottom:14px;">¡Completado! 🎉</div>`;
+    const again = document.createElement("button");
+    again.textContent = "Jugar de nuevo";
+    again.onclick = ()=>{ newMatchGame(); render(); };
+    done.appendChild(again);
+    wrap.appendChild(done);
+    const drawer = document.getElementById("drawer");
+    drawer.innerHTML = "";
+    drawer.appendChild(wrap);
+    return;
+  }
+
+  const matchWrap = document.createElement("div");
+  matchWrap.className = "match-wrap";
+
+  const leftCol = document.createElement("div");
+  leftCol.className = "match-col";
+  matchState.leftOrder.forEach(id=>{
+    if(matchState.matched.has(id)) {
+      const b = document.createElement("button");
+      b.className = "match-btn matched";
+      b.textContent = matchState.pairs.find(p=>p.id===id).en;
+      b.disabled = true;
+      leftCol.appendChild(b);
+      return;
+    }
+    const b = document.createElement("button");
+    b.className = "match-btn" + (matchState.selectedLeft===id ? " selected":"");
+    b.textContent = matchState.pairs.find(p=>p.id===id).en;
+    b.onclick = ()=> selectMatch("left", id);
+    leftCol.appendChild(b);
+  });
+
+  const rightCol = document.createElement("div");
+  rightCol.className = "match-col";
+  matchState.rightOrder.forEach(id=>{
+    if(matchState.matched.has(id)) {
+      const b = document.createElement("button");
+      b.className = "match-btn matched";
+      b.textContent = matchState.pairs.find(p=>p.id===id).es;
+      b.disabled = true;
+      rightCol.appendChild(b);
+      return;
+    }
+    const b = document.createElement("button");
+    b.className = "match-btn" + (matchState.selectedRight===id ? " selected":"");
+    b.textContent = matchState.pairs.find(p=>p.id===id).es;
+    b.onclick = ()=> selectMatch("right", id);
+    rightCol.appendChild(b);
+  });
+
+  matchWrap.appendChild(leftCol);
+  matchWrap.appendChild(rightCol);
+  wrap.appendChild(matchWrap);
+
+  const reset = document.createElement("div");
+  reset.className = "controls";
+  reset.style.marginTop = "18px";
+  reset.innerHTML = `<button id="newMatchBtn">🔀 Nueva partida</button>`;
+  wrap.appendChild(reset);
+
+  const drawer = document.getElementById("drawer");
+  drawer.innerHTML = "";
+  drawer.appendChild(wrap);
+
+  document.getElementById("newMatchBtn").onclick = ()=>{ newMatchGame(); render(); };
+}
+
+function selectMatch(side, id){
+  if(side==="left") matchState.selectedLeft = matchState.selectedLeft===id ? null : id;
+  else matchState.selectedRight = matchState.selectedRight===id ? null : id;
+
+  if(matchState.selectedLeft!==null && matchState.selectedRight!==null){
+    if(matchState.selectedLeft === matchState.selectedRight){
+      matchState.matched.add(matchState.selectedLeft);
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      render();
+    } else {
+      render();
+      setTimeout(()=>{
+        matchState.selectedLeft = null;
+        matchState.selectedRight = null;
+        render();
+      }, 550);
+    }
+  } else {
+    render();
+  }
+}
+
+/* ============================= SENTENCE BUILDER ============================= */
+
+function newBuildSentence(idx){
+  const sentence = BUILD_SENTENCES[idx];
+  const tokens = sentence.en.split(" ");
+  buildState = {
+    sentIdx: idx,
+    tokens,
+    bank: shuffle(tokens.map((w,i)=>({w,i}))),
+    built: [],
+    checked: null,
+  };
+}
+
+function renderBuild(){
+  if(!buildState) newBuildSentence(0);
+  const wrap = document.createElement("div");
+
+  const intro = document.createElement("div");
+  intro.className = "section-intro";
+  intro.textContent = "Toca las palabras en el orden correcto para formar la frase en inglés.";
+  wrap.appendChild(intro);
+
+  const meta = document.createElement("div");
+  meta.className = "deck-meta";
+  meta.innerHTML = `<span class="count">FRASE ${buildState.sentIdx+1} / ${BUILD_SENTENCES.length}</span>`;
+  wrap.appendChild(meta);
+
+  const esHint = document.createElement("div");
+  esHint.className = "build-es";
+  esHint.textContent = "\"" + BUILD_SENTENCES[buildState.sentIdx].es + "\"";
+  wrap.appendChild(esHint);
+
+  const banner = document.createElement("div");
+  banner.className = "banner" + (buildState.checked===true ? " ok" : buildState.checked===false ? " bad" : "");
+  banner.textContent = buildState.checked===true ? "✓ ¡Correcto!" : buildState.checked===false ? `✗ Casi — la frase correcta es: "${buildState.tokens.join(" ")}"` : "";
+  wrap.appendChild(banner);
+
+  const target = document.createElement("div");
+  target.className = "build-target";
+  buildState.built.forEach((tok, pos)=>{
+    const w = document.createElement("div");
+    w.className = "build-word";
+    w.textContent = tok.w;
+    w.onclick = ()=>{
+      if(buildState.checked) return;
+      buildState.bank.push(tok);
+      buildState.built.splice(pos,1);
+      render();
+    };
+    target.appendChild(w);
+  });
+  wrap.appendChild(target);
+
+  const bank = document.createElement("div");
+  bank.className = "build-bank";
+  buildState.bank.forEach((tok, pos)=>{
+    const w = document.createElement("div");
+    w.className = "build-word";
+    w.textContent = tok.w;
+    w.onclick = ()=>{
+      if(buildState.checked) return;
+      buildState.built.push(tok);
+      buildState.bank.splice(pos,1);
+      render();
+    };
+    bank.appendChild(w);
+  });
+  wrap.appendChild(bank);
+
+  const controls = document.createElement("div");
+  controls.className = "controls";
+  controls.innerHTML = `
+    <button id="resetBuildBtn">↺ Reiniciar</button>
+    <button id="checkBuildBtn" ${buildState.built.length===0 ? "disabled":""}>Comprobar</button>
+    <button id="nextBuildBtn">Siguiente frase ▶</button>
+  `;
+  wrap.appendChild(controls);
+
+  const drawer = document.getElementById("drawer");
+  drawer.innerHTML = "";
+  drawer.appendChild(wrap);
+
+  document.getElementById("resetBuildBtn").onclick = ()=>{ newBuildSentence(buildState.sentIdx); render(); };
+  document.getElementById("nextBuildBtn").onclick = ()=>{ newBuildSentence((buildState.sentIdx+1) % BUILD_SENTENCES.length); render(); };
+  const checkBtn = document.getElementById("checkBuildBtn");
+  if(checkBtn) checkBtn.onclick = ()=>{
+    const attempt = buildState.built.map(t=>t.w).join(" ");
+    buildState.checked = (attempt === buildState.tokens.join(" "));
+    render();
+  };
+}
+
+/* ============================= EXAM ============================= */
+
+function startExam(){
+  const qs = shuffle(EXAM_BANK).slice(0, 18);
+  exam = { questions: qs, pos:0, answered:false, score:0, log:[] };
+  renderExam();
+}
+
+function renderExam(){
+  const drawer = document.getElementById("drawer");
+  drawer.innerHTML = "";
+
+  if(!exam){
+    const wrap = document.createElement("div");
+    wrap.className = "exam-start";
+    wrap.innerHTML = `
+      <p>18 preguntas al azar sobre sustantivos, verbos y su conjugación por pronombre, auxiliares, conectores y frases. Al final verás tu puntaje y las respuestas que fallaste.</p>
+      <button id="startExamBtn">Empezar examen</button>
+    `;
+    drawer.appendChild(wrap);
+    document.getElementById("startExamBtn").onclick = startExam;
+    return;
+  }
+
+  if(exam.pos >= exam.questions.length){
+    renderResults(drawer);
+    return;
+  }
+
+  const q = exam.questions[exam.pos];
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="exam-progress">PREGUNTA ${exam.pos+1} / ${exam.questions.length} &nbsp;·&nbsp; PUNTAJE ${exam.score}</div>`;
+
+  const card = document.createElement("div");
+  card.className = "exam-card";
+  card.innerHTML = `<div class="stamp" id="stampEl"></div><div class="exam-q">${q.q}</div>`;
+
+  const opts = document.createElement("div");
+  opts.className = "options";
+  q.opts.forEach((optText, i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = optText;
+    b.onclick = ()=> answerExam(i, card);
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  wrap.appendChild(card);
+
+  const nextRow = document.createElement("div");
+  nextRow.className = "exam-next";
+  nextRow.innerHTML = `<button id="nextQBtn" disabled>Siguiente pregunta ▶</button>`;
+  wrap.appendChild(nextRow);
+
+  drawer.appendChild(wrap);
+
+  document.getElementById("nextQBtn").onclick = ()=>{
+    exam.pos++;
+    exam.answered = false;
+    renderExam();
+  };
+}
+
+function answerExam(choice, card){
+  if(exam.answered) return;
+  exam.answered = true;
+  const q = exam.questions[exam.pos];
+  const correct = choice === q.a;
+  if(correct) exam.score++;
+  exam.log.push({q:q.q, chosen:q.opts[choice], correct:q.opts[q.a], ok:correct});
+
+  const buttons = card.querySelectorAll(".opt");
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===q.a) b.classList.add("correct");
+    else if(i===choice) b.classList.add("wrong");
+  });
+
+  const stamp = document.getElementById("stampEl");
+  stamp.textContent = correct ? "CORRECTO" : "INCORRECTO";
+  stamp.className = "stamp show " + (correct ? "ok" : "bad");
+
+  document.getElementById("nextQBtn").disabled = false;
+}
+
+function renderResults(drawer){
+  const total = exam.questions.length;
+  const pct = Math.round((exam.score/total)*100);
+  let level = "Sigue practicando — repasa sustantivos, verbos y conectores.";
+  if(pct>=85) level = "¡Excelente! Nivel sólido cercano a B2.";
+  else if(pct>=65) level = "Buen progreso — estás entre A2 y B2, casi listo.";
+  else if(pct>=45) level = "Vas por buen camino, refuerza las áreas donde fallaste.";
+
+  const wrap = document.createElement("div");
+  wrap.className = "results";
+  wrap.innerHTML = `
+    <div class="score">${exam.score}<span>/${total}</span></div>
+    <div class="level">${pct}% · ${level}</div>
+  `;
+
+  const list = document.createElement("div");
+  list.className = "review-list";
+  exam.log.forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "review-item" + (item.ok ? " ok" : "");
+    if(item.ok){
+      div.innerHTML = `<b>${item.q}</b><br>Tu respuesta: <span class="correct-ans">${item.chosen}</span> ✓`;
+    } else {
+      div.innerHTML = `<b>${item.q}</b><br>Tu respuesta: ${item.chosen} ✕ &nbsp;·&nbsp; Correcta: <span class="correct-ans">${item.correct}</span>`;
+    }
+    list.appendChild(div);
+  });
+  wrap.appendChild(list);
+
+  const retry = document.createElement("button");
+  retry.textContent = "Repetir examen";
+  retry.onclick = ()=>{ exam = null; startExam(); };
+  wrap.appendChild(retry);
+
+  drawer.appendChild(wrap);
+}
+
+/* ============================= RENDER ROOT ============================= */
+
+function render(){
+  renderTabs();
+  const section = SECTIONS.find(s=>s.id===current);
+  if(section.kind==="exam") renderExam();
+  else if(section.kind==="conj") renderConj();
+  else if(section.kind==="match") renderMatch();
+  else if(section.kind==="build") renderBuild();
+  else renderDeck(section);
+}
+
+render();
+</script>
+</body>
+</html>
